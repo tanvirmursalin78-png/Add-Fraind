@@ -57,10 +57,10 @@ def get_server_from_token(token):
     """Extract server region from JWT token"""
     try:
         decoded = jwt.decode(token, options={"verify_signature": False})
-        lock_region = decoded.get("lock_region", "IND")
+        lock_region = decoded.get("lock_region", "BD")
         return lock_region.upper()
     except:
-        return "IND"
+        return "BD"
 
 # -----------------------------
 # Retry Decorator - 10 baar try karega
@@ -436,7 +436,7 @@ def adding_friend_custom():
     uid = request.args.get('uid')
     password = request.args.get('password')
     friend_uid = request.args.get('friend_uid')
-    server_name = request.args.get('server_name', 'IND')
+    server_name = request.args.get('server_name', 'BD')
 
     if not uid or not password or not friend_uid:
         return jsonify({"status": "failed", "message": "Missing uid, password, or friend_uid"}), 400
@@ -455,7 +455,7 @@ def removing_friend_custom():
     uid = request.args.get('uid')
     password = request.args.get('password')
     friend_uid = request.args.get('friend_uid')
-    server_name = request.args.get('server_name', 'IND')
+    server_name = request.args.get('server_name', 'BD')
 
     if not uid or not password or not friend_uid:
         return jsonify({"status": "failed", "message": "Missing uid, password, or friend_uid"}), 400
@@ -474,7 +474,7 @@ def player_info_custom():
     uid = request.args.get('uid')
     password = request.args.get('password')
     friend_uid = request.args.get('friend_uid')
-    server_name = request.args.get('server_name', 'IND')
+    server_name = request.args.get('server_name', 'BD')
 
     if not uid or not password or not friend_uid:
         return jsonify({"status": "failed", "message": "Missing uid, password, or friend_uid"}), 400
